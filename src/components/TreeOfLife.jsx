@@ -106,7 +106,7 @@ export default function TreeOfLife({ up = false, className = '' }) {
     const cv = ref.current
     const ctx = cv.getContext('2d')
     const root = document.documentElement
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce) and (min-width: 701px)').matches
     const delay = !up && root.classList.contains('has-intro') && !root.classList.contains('intro-done') ? 1.5 : 0.15
     let tree = null
     let w = 0

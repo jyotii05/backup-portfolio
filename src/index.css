@@ -444,7 +444,7 @@ main { counter-reset: sec; }
 .toast__muted { opacity: 0.8; }
 
 /* ---------- Reduced motion ---------- */
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (min-width: 701px) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   body::after, .progress, .cursor { display: none; }
@@ -584,7 +584,7 @@ html[data-theme='light']::before { opacity: 0.5; }
 .contact__links a:hover, .contact__email a:hover { background: var(--fg); color: var(--bg); border-color: transparent; }
 .footer { background: transparent; border-top: 1px solid var(--line); }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (min-width: 701px) {
   .btn:hover, .tile:hover, .pcard:hover, .edu:hover { transform: none; }
 }
 
@@ -680,7 +680,7 @@ html::before { animation: drift 24s ease-in-out infinite alternate; }
 .pcard:hover::before { opacity: 1; }
 .pcard:hover .pcard__cover img { transform: scale(1.05); }
 .btn, .tile, .pcard, .edu, .hero__social a, .icon-btn { transition-timing-function: var(--out); }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (min-width: 701px) {
   .hero__grid { translate: none; opacity: 1; }
   .hero__avatar::before, html::before, .nav { animation: none; }
 }
@@ -724,7 +724,7 @@ html[data-theme='light'] .strands { opacity: 0.55; filter: saturate(1.4) brightn
 @keyframes strand-shimmer { to { background-position: -400px 0; } }
 html[data-theme='light'] .section-header::before { opacity: 0.25; }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (min-width: 701px) {
   .d-spin, .contact__frames i, .section-header::before { animation: none; }
 }
 

@@ -12,7 +12,7 @@ export default function Effects() {
     const wait = root.classList.contains('has-intro') ? 1500 : 0
     const ready = setTimeout(() => root.classList.add('is-ready'), wait)
     const hero = document.getElementById('home')
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce) and (min-width: 701px)').matches
 
     // Reveal on scroll
     const targets = document.querySelectorAll('[data-reveal]')

@@ -12,7 +12,7 @@
     <meta name="theme-color" content="#07070d" />
     <meta name="color-scheme" content="dark light" />
     <script>
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('has-intro')
+      if (!window.matchMedia('(prefers-reduced-motion: reduce) and (min-width: 701px)').matches) document.documentElement.classList.add('has-intro')
       try {
         document.documentElement.dataset.theme = localStorage.getItem('theme2') === 'light' ? 'light' : 'dark'
       } catch (e) {
