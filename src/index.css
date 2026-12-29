@@ -805,3 +805,22 @@ html.has-intro:not(.intro-done) { overflow: hidden; }
 /* keep body text readable where branches pass behind it */
 .hero__summary, .hero__role, .bcard--name .bcard__row, .hero__tag { text-shadow: 0 0 14px var(--bg), 0 0 5px var(--bg), 0 0 2px var(--bg); }
 html[data-theme='light'] .hero .strands--top { opacity: 0.55; }
+
+/* =====================================================================
+   Photo pop: colour glow + a gradient crescent that orbits behind, and a gentle float
+   ===================================================================== */
+.hero__avatar { isolation: isolate; animation: photo-float 7s ease-in-out infinite; }
+.hero__avatar::before, .hero__avatar::after { display: block; content: ''; position: absolute; border-radius: 50%; pointer-events: none; }
+.hero__avatar::before { inset: -38%; z-index: -2;
+  background: radial-gradient(closest-side, rgba(79, 107, 255, 0.55), rgba(47, 211, 165, 0.3) 52%, rgba(139, 92, 246, 0.12) 68%, transparent 78%);
+  animation: photo-glow 6s ease-in-out infinite; }
+.hero__avatar::after { inset: 0; z-index: -1; background: linear-gradient(140deg, #2fd3a5, #4f6bff 55%, #8b5cf6);
+  box-shadow: 0 0 60px -6px rgba(79, 107, 255, 0.7); animation: photo-orbit 14s linear infinite; }
+.hero__avatar img, .hero__fallback { box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.75); }
+@keyframes photo-float { 50% { transform: translateY(-10px); } }
+@keyframes photo-glow { 50% { opacity: 0.7; transform: scale(1.06); } }
+@keyframes photo-orbit { from { transform: rotate(0deg) translateX(7%); } to { transform: rotate(360deg) translateX(7%); } }
+@media (prefers-reduced-motion: reduce) and (min-width: 701px) {
+  .hero__avatar, .hero__avatar::before { animation: none; }
+  .hero__avatar::after { animation: none; transform: translate(7%, 5%); }
+}
