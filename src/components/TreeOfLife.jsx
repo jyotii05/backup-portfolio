@@ -25,7 +25,7 @@ function rng(seed) {
   }
 }
 
-function buildTree(w, h, up) {
+function buildTree(w, h, up, sp = 0.62, fit = true) {
   const MAX_DEPTH = up ? 9 : 8
   const rand = rng(20260)
   const dir = up ? -1 : 1
@@ -51,7 +51,7 @@ function buildTree(w, h, up) {
     const id = segs.push(seg) - 1
     if (depth >= MAX_DEPTH) return id
     const n = depth < 2 ? 3 : rand() < 0.2 ? 3 : 2
-    const spread = 0.62 - depth * 0.025
+    const spread = sp - depth * 0.025
     for (let k = 0; k < n; k++) {
       const off = n === 1 ? 0 : (k / (n - 1)) * 2 - 1
       const a = ang + off * spread + (rand() - 0.5) * 0.1
@@ -64,7 +64,7 @@ function buildTree(w, h, up) {
   grow(ox, oy, 0, base, 0, -1, 0, 0)
 
   // hero: stretch the finished tree so it spans the whole canvas edge to edge, top to bottom
-  if (!up) {
+  if (!up && fit) {
     let mx = 1
     let my = 1
     for (const s of segs) {
@@ -92,6 +92,27 @@ function buildTree(w, h, up) {
   }
   const end = Math.max(...segs.map((s) => s.start + s.dur))
   return { segs, leaves, chains, end, maxD: MAX_DEPTH }
+}
+
+// On tall, narrow screens (phones) the tree keeps its natural proportions: it is scaled up evenly (never
+// stretched), so the trunk and main forks fill the height and the outermost branches run off the sides.
+function pickTree(w, h, up) {
+  if (up || w / h >= 0.9) return buildTree(w, h, up)
+  const tree = buildTree(w, h, false, 0.62, false)
+  const ox = w / 2
+  let mx = 1
+  let my = 1
+  for (const s of tree.segs) {
+    for (const x of [s.x0, s.x1, s.cx]) mx = Math.max(mx, Math.abs(x - ox))
+    for (const y of [s.y0, s.y1, s.cy]) my = Math.max(my, Math.abs(y))
+  }
+  const k = Math.min((h - 10) / my, (w * 1.0) / mx)
+  for (const s of tree.segs) {
+    s.x0 = ox + (s.x0 - ox) * k; s.x1 = ox + (s.x1 - ox) * k; s.cx = ox + (s.cx - ox) * k
+    s.y0 *= k; s.y1 *= k; s.cy *= k
+    s.len *= k
+  }
+  return tree
 }
 
 const quad = (s, u) => {
@@ -123,7 +144,7 @@ export default function TreeOfLife({ up = false, className = '' }) {
       cv.width = Math.round(w * dpr)
       cv.height = Math.round(h * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      tree = buildTree(w, h, up)
+      tree = pickTree(w, h, up)
     }
 
     const draw = (t) => {
